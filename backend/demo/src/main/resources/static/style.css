@@ -1,0 +1,474 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.booking-container {
+    background: rgba(255, 255, 255, 0.98);
+    border-radius: 28px;
+    width: 100%;
+    max-width: 650px;
+    padding: 40px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+}
+
+/* Header Styles */
+.booking-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.booking-header h1 {
+    font-size: 32px;
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+.booking-header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.emergency-tag {
+    background: #dc2626;
+    color: white;
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 12px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.02); }
+}
+
+/* User Selection Buttons */
+.user-buttons {
+    display: flex;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.user-btn {
+    flex: 1;
+    padding: 20px 15px;
+    border: 2px solid #e2e8f0;
+    background: white;
+    border-radius: 20px;
+    cursor: pointer;
+    text-align: center;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.user-btn i {
+    font-size: 32px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.user-btn:hover {
+    transform: translateY(-3px);
+    border-color: #667eea;
+    box-shadow: 0 10px 20px -5px rgba(102, 126, 234, 0.3);
+}
+
+.user-btn.active {
+    border-color: #667eea;
+    background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+    color: #4f46e5;
+}
+
+/* Common Form Styles */
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #1e293b;
+    font-size: 14px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: all 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* Checkbox Styles */
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    margin: 20px 0;
+    padding: 15px 18px;
+    background: #fff5f5;
+    border-radius: 16px;
+    border: 1px solid #fee2e2;
+}
+
+.checkbox-label input {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.checkbox-label strong {
+    color: #dc2626;
+    font-size: 14px;
+}
+
+/* Button Styles */
+.submit-btn, .back-btn {
+    width: 100%;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.submit-btn {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    margin-top: 10px;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(102, 126, 234, 0.5);
+}
+
+.back-btn {
+    background: #f1f5f9;
+    color: #1e293b;
+    margin-bottom: 20px;
+}
+
+.back-btn:hover {
+    background: #e2e8f0;
+}
+
+/* Video Recording Section */
+.video-section {
+    margin: 25px 0;
+}
+
+.video-container {
+    background: #1a1a2e;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+}
+
+#videoPreview {
+    width: 100%;
+    max-height: 280px;
+    background: #000;
+    border-radius: 16px;
+    margin-bottom: 15px;
+    object-fit: cover;
+}
+
+.video-controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.record-btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 13px;
+}
+
+.record-btn.start-cam { background: #3b82f6; color: white; }
+.record-btn.start-rec { background: #dc2626; color: white; }
+.record-btn.stop-rec { background: #6b7280; color: white; }
+.record-btn.preview { background: #10b981; color: white; }
+
+.record-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+}
+
+.record-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.record-status {
+    color: white;
+    margin-top: 12px;
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+/* Voice Interface for Blind */
+.voice-interface {
+    text-align: center;
+}
+
+.voice-animation {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 20px;
+}
+
+.mic-icon {
+    font-size: 48px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}
+
+.pulse-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #667eea;
+    border-radius: 50%;
+    opacity: 0.4;
+    animation: pulse-ring 1.5s infinite;
+}
+
+@keyframes pulse-ring {
+    0% { transform: scale(0.9); opacity: 0.5; }
+    100% { transform: scale(1.3); opacity: 0; }
+}
+
+.voice-status-box {
+    background: #f1f5f9;
+    padding: 20px;
+    border-radius: 20px;
+    margin: 20px 0;
+    font-size: 16px;
+    font-weight: 500;
+    text-align: center;
+    line-height: 1.6;
+}
+
+/* Voice Progress Steps */
+.voice-progress {
+    display: flex;
+    justify-content: space-between;
+    margin: 20px 0;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.progress-step {
+    flex: 1;
+    padding: 8px 5px;
+    background: #e2e8f0;
+    border-radius: 25px;
+    font-size: 11px;
+    text-align: center;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.progress-step.active {
+    background: #667eea;
+    color: white;
+    transform: scale(1.02);
+}
+
+.progress-step.completed {
+    background: #22c55e;
+    color: white;
+}
+
+/* Voice Summary Card */
+.voice-summary {
+    background: #eef2ff;
+    padding: 20px;
+    border-radius: 20px;
+    margin: 20px 0;
+    text-align: left;
+}
+
+.voice-summary h4 {
+    margin-bottom: 15px;
+    color: #1e293b;
+    font-size: 16px;
+    border-left: 4px solid #667eea;
+    padding-left: 12px;
+}
+
+.voice-summary p {
+    margin: 10px 0;
+    font-size: 14px;
+    color: #334155;
+}
+
+.voice-summary p span {
+    font-weight: bold;
+    color: #4f46e5;
+    margin-left: 8px;
+}
+
+/* Message Styles */
+.message {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 16px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.message.success {
+    background: #d1fae5;
+    color: #065f46;
+    display: block;
+    border-left: 4px solid #22c55e;
+}
+
+.message.error {
+    background: #fee2e2;
+    color: #991b1b;
+    display: block;
+    border-left: 4px solid #dc2626;
+}
+
+.hidden {
+    display: none;
+}
+
+hr {
+    margin: 20px 0;
+    border: none;
+    height: 1px;
+    background: #e2e8f0;
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+    .booking-container {
+        padding: 25px;
+    }
+    
+    .booking-header h1 {
+        font-size: 24px;
+    }
+    
+    .user-buttons {
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    .user-btn {
+        padding: 15px;
+    }
+    
+    .user-btn i {
+        font-size: 24px;
+    }
+    
+    .voice-progress {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .progress-step {
+        padding: 10px;
+        font-size: 12px;
+    }
+    
+    .video-controls {
+        flex-direction: column;
+    }
+    
+    .record-btn {
+        width: 100%;
+    }
+}
+
+/* Loading Animation */
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading::after {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid white;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-left: 8px;
+}
+
+/* Focus Styles for Accessibility */
+button:focus, input:focus, select:focus, textarea:focus {
+    outline: 3px solid #fbbf24;
+    outline-offset: 2px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BridgeTalk – Healthcare for All</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="booking-container">
+        <div class="booking-header">
+            <h1>🏥 BridgeTalk</h1>
+            <p>Healthcare for Everyone – Speak | Sign | Type</p>
+            <div class="emergency-tag">🚨 Emergency Priority</div>
+        </div>
+
+        <!-- ========== STEP 1: WHO ARE YOU? ========== -->
+        <div id="step1">
+            <div class="user-buttons">
+                <div class="user-btn" data-type="normal">
+                    <i>👤</i> Normal
+                </div>
+                <div class="user-btn" data-type="deaf">
+                    <i>🤟</i> Deaf / Sign Language
+                </div>
+                <div class="user-btn" data-type="blind">
+                    <i>🎤</i> Blind / Voice Only
+                </div>
+            </div>
+            <button class="submit-btn" id="continueBtn">Continue →</button>
+        </div>
+
+        <!-- ========== STEP 2: NORMAL MODE ========== -->
+        <div id="normalForm" class="hidden">
+            <button class="back-btn" id="backNormal">← Back</button>
+            <hr>
+            <form id="normalBookingForm">
+                <input type="text" id="normalName" placeholder="Full Name" required>
+                <input type="number" id="normalAge" placeholder="Age" required>
+                <input type="tel" id="normalPhone" placeholder="Phone Number" required>
+                <input type="email" id="normalEmail" placeholder="Email (Optional)">
+                <textarea id="normalSymptoms" placeholder="Symptoms / Reason for visit" rows="3" required></textarea>
+                <select id="normalDoctor">
+                    <option value="">Select Doctor</option>
+                    <option value="Dr. Sharma">Dr. Sharma (General)</option>
+                    <option value="Dr. Kumar">Dr. Kumar (Cardiology)</option>
+                    <option value="Dr. Patel">Dr. Patel (Neurology)</option>
+                </select>
+                <input type="date" id="normalDate" required>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="normalEmergency">
+                    <strong>⚠️ EMERGENCY - Immediate attention needed</strong>
+                </label>
+                <button type="submit" class="submit-btn">✅ Book Appointment</button>
+            </form>
+            <div id="normalMessage" class="message hidden"></div>
+        </div>
+
+        <!-- ========== STEP 3: DEAF MODE (VIDEO ONLY - MINIMAL TYPING) ========== -->
+        <div id="deafForm" class="hidden">
+            <button class="back-btn" id="backDeaf">← Back</button>
+            <hr>
+            
+            <div class="deaf-warning">
+                <i class="fas fa-sign-language" style="font-size: 48px;"></i>
+                <h3>📹 Use Sign Language Only</h3>
+                <p>Please record a video showing your symptoms in sign language.<br>No need to type – just show us!</p>
+            </div>
+            
+            <div class="form-group">
+                <label>👤 Your Name *</label>
+                <input type="text" id="deafName" placeholder="Your full name" required>
+            </div>
+            
+            <div class="form-group">
+                <label>📞 Phone Number *</label>
+                <input type="tel" id="deafPhone" placeholder="10 digit number" required>
+            </div>
+
+            <div class="video-section">
+                <label class="video-label">🎥 Sign Language Video *</label>
+                <div class="video-container">
+                    <video id="videoPreview" autoplay muted playsinline></video>
+                    <div class="video-controls">
+                        <button type="button" id="startCameraBtn" class="record-btn start-cam">📷 Start Camera</button>
+                        <button type="button" id="startRecordBtn" class="record-btn start-rec" disabled>🔴 Start Recording</button>
+                        <button type="button" id="stopRecordBtn" class="record-btn stop-rec" disabled>⏹️ Stop Recording</button>
+                        <button type="button" id="previewRecordBtn" class="record-btn preview" disabled>👁️ Preview</button>
+                    </div>
+                    <div id="recordStatus" class="record-status">⚠️ Click "Start Camera" to begin</div>
+                </div>
+                <p class="video-help">🎯 Show in sign language: Your problem, since when, and what help you need</p>
+            </div>
+
+            <label class="checkbox-label emergency-check">
+                <input type="checkbox" id="deafEmergency">
+                <strong>🚨 EMERGENCY - Need immediate help!</strong>
+            </label>
+
+            <button type="submit" id="submitDeafBtn" class="submit-btn">📤 Submit Sign Language Video</button>
+            <div id="deafMessage" class="message hidden"></div>
+        </div>
+
+        <!-- ========== STEP 4: BLIND MODE (VOICE ONLY - NO TOUCH) ========== -->
+        <div id="blindForm" class="hidden">
+            <button class="back-btn" id="backBlind">← Back</button>
+            <hr>
+            
+            <div class="voice-interface">
+                <div class="voice-animation">
+                    <div class="mic-icon">🎤</div>
+                    <div class="pulse-ring"></div>
+                </div>
+                
+                <div id="blindVoiceStatus" class="voice-status-box">
+                    🎤 Voice assistant is ready...
+                </div>
+                
+                <div class="voice-progress">
+                    <div class="progress-step" id="stepName">1️⃣ Name</div>
+                    <div class="progress-step" id="stepAge">2️⃣ Age</div>
+                    <div class="progress-step" id="stepPhone">3️⃣ Phone</div>
+                    <div class="progress-step" id="stepSymptoms">4️⃣ Symptoms</div>
+                    <div class="progress-step" id="stepEmergency">5️⃣ Emergency</div>
+                    <div class="progress-step" id="stepConfirm">6️⃣ Confirm</div>
+                </div>
+
+                <div class="voice-summary" id="voiceSummary">
+                    <h4>📋 Your Information:</h4>
+                    <p id="summaryName">Name: <span>--</span></p>
+                    <p id="summaryAge">Age: <span>--</span></p>
+                    <p id="summaryPhone">Phone: <span>--</span></p>
+                    <p id="summarySymptoms">Symptoms: <span>--</span></p>
+                    <p id="summaryEmergency">Emergency: <span>--</span></p>
+                </div>
+                
+                <div id="blindMessage" class="message hidden"></div>
+            </div>
+        </div>
+
+        <!-- ========== ADMIN VIEW BUTTON ========== -->
+        <div style="text-align: center; margin-top: 20px;">
+            <button id="showAdminBtn" class="back-btn" style="background: #667eea; color: white;">👨‍💼 View All Appointments (Admin)</button>
+        </div>
+
+        <!-- ========== ADMIN PANEL ========== -->
+        <div id="adminPanel" class="hidden">
+            <hr>
+            <h3>📋 All Appointments</h3>
+            <div id="adminContent" style="max-height: 400px; overflow-y: auto;">
+                <p>Loading...</p>
+            </div>
+            <button id="closeAdminBtn" class="back-btn">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
